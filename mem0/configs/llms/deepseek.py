@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Any, Callable, Optional
 
 from mem0.configs.llms.base import BaseLlmConfig
 
@@ -23,6 +23,8 @@ class DeepSeekConfig(BaseLlmConfig):
         http_client_proxies: Optional[dict] = None,
         # DeepSeek-specific parameters
         deepseek_base_url: Optional[str] = None,
+        # Response monitoring callback
+        response_callback: Optional[Callable[[Any, dict, dict], None]] = None,
     ):
         """
         Initialize DeepSeek configuration.
@@ -38,6 +40,7 @@ class DeepSeekConfig(BaseLlmConfig):
             vision_details: Vision detail level, defaults to "auto"
             http_client_proxies: HTTP client proxy settings, defaults to None
             deepseek_base_url: DeepSeek API base URL, defaults to None
+            response_callback: Optional callback for monitoring LLM responses.
         """
         # Initialize base parameters
         super().__init__(
@@ -54,3 +57,6 @@ class DeepSeekConfig(BaseLlmConfig):
 
         # DeepSeek-specific parameters
         self.deepseek_base_url = deepseek_base_url
+
+        # Response monitoring
+        self.response_callback = response_callback
